@@ -1,0 +1,15 @@
+{
+  "command": "replace_permit",
+  "expected_generation": 1,
+  "payload": {
+    "permit": "CP-TEAM",
+    "revision": 4,
+    "notice": "PN-56",
+    "hours": [
+      [
+        655,
+        710
+      ]
+    ]
+  }
+}
