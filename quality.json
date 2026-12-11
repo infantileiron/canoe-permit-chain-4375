@@ -33,7 +33,8 @@
         "tests/test_ingest.py::IngestTests.test_semantically_identical_record_is_duplicate",
         "tests/test_ingest.py::IngestTests.test_conflicting_same_sequence_rolls_entire_batch_back",
         "tests/test_ingest.py::IngestTests.test_tombstone_hides_record_and_stale_write_does_not_restore",
-        "tests/test_ingest.py::IngestTests.test_rejects_record_id_mismatch_and_bool_sequence"
+        "tests/test_ingest.py::IngestTests.test_rejects_record_id_mismatch_and_bool_sequence",
+        "tests/test_shift_report.py::ShiftReportMigrationTests.test_old_database_backfills_the_shift_counters"
       ]
     },
     {
@@ -93,7 +94,16 @@
         "tests/test_feedback.py::FeedbackAndRetryTests.test_feedback_attribution_survives_new_release",
         "tests/test_feedback.py::FeedbackAndRetryTests.test_retry_key_cannot_be_used_for_different_content",
         "tests/test_feedback.py::FeedbackAndRetryTests.test_concurrent_identical_retries_share_response_and_one_audit_event",
-        "tests/test_feedback.py::FeedbackAndRetryTests.test_concurrent_publish_only_one_wins_expected_generation"
+        "tests/test_feedback.py::FeedbackAndRetryTests.test_concurrent_publish_only_one_wins_expected_generation",
+        "tests/test_shift_report.py::ShiftReportTests.test_completion_delta_is_exact_and_recoverable_from_receipts",
+        "tests/test_shift_report.py::ShiftReportTests.test_completion_delta_flips_when_pending_receipt_confirms",
+        "tests/test_shift_report.py::ShiftReportTests.test_two_windows_completed_in_one_consultation_count_once",
+        "tests/test_shift_report.py::ShiftReportTests.test_each_version_states_rejected_volume_and_retry_does_not_double_count",
+        "tests/test_shift_report.py::ShiftReportTests.test_receipt_after_shift_change_stays_with_the_old_announcement",
+        "tests/test_shift_report.py::ShiftReportTests.test_rejected_volume_is_attributed_by_announcement_not_arrival_time",
+        "tests/test_shift_report.py::ShiftReportTests.test_four_desks_read_the_report_within_budget",
+        "tests/test_shift_report.py::ShiftReportTests.test_counts_and_delta_agree_with_one_instant",
+        "tests/test_shift_report.py::ShiftReportTests.test_report_refuses_a_counter_that_no_longer_matches_receipts"
       ]
     },
     {

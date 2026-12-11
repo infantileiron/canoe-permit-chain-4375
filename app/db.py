@@ -3,7 +3,21 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from app.errors import Unavailable
-from app.schema import SCHEMA, VERSION
+from app.schema import BACKFILL, SCHEMA, VERSION
+
+
+def statements(script):
+    """Split a SQL script without breaking the semicolons inside trigger bodies."""
+    pending = ""
+    for line in script.splitlines(keepends=True):
+        pending += line
+        if sqlite3.complete_statement(pending):
+            statement = pending.strip()
+            if statement:
+                yield statement
+            pending = ""
+    if pending.strip():
+        yield pending.strip()
 
 
 class Store:
@@ -24,9 +38,10 @@ class Store:
             if version > VERSION:
                 raise Unavailable("Database was written by a newer version")
             if version != VERSION:
-                for statement in SCHEMA.split(";"):
-                    if statement.strip():
-                        db.execute(statement)
+                for statement in statements(SCHEMA):
+                    db.execute(statement)
+                for statement in statements(BACKFILL):
+                    db.execute(statement)
                 db.execute(f"PRAGMA user_version={VERSION}")
 
     @contextmanager

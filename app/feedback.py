@@ -1,4 +1,3 @@
-from collections import Counter
 from uuid import uuid4
 
 from app.errors import BusinessError, Forbidden, Missing
@@ -28,15 +27,9 @@ def record(db, actor, payload):
         raise Forbidden("Impression belongs to a different actor")
     if item not in load(row["ids"]):
         raise BusinessError("Item was absent from the recorded response")
+    # The primary key makes a retried receipt (for example after a dropped connection)
+    # a no-op, so the shift counters never see it twice.
     saved = db.execute("INSERT OR IGNORE INTO responses(impression,item,event) VALUES (?,?,?)",
                        (key, item, event)).rowcount == 1
     return {"impression_id": key, "item_id": item, "event": event,
             "generation": row["generation"], "recorded": saved}
-
-
-def aggregate(db, generation):
-    impressions = db.execute("SELECT COUNT(*) FROM impressions WHERE generation=?", (generation,)).fetchone()[0]
-    events = Counter({row[0]: row[1] for row in db.execute(
-        "SELECT event,COUNT(*) FROM responses JOIN impressions ON impressions.id=responses.impression "
-        "WHERE generation=? GROUP BY event ORDER BY event", (generation,))})
-    return {"generation": generation, "impressions": impressions, "events": dict(events)}
